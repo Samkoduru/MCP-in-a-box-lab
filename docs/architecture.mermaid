@@ -1,0 +1,49 @@
+flowchart TB
+    subgraph Client["Client Layer"]
+        OAI["OpenAI Responses API"]
+        CGT["ChatGPT"]
+    end
+
+    subgraph MCP["Your MCP Server"]
+        HTTP["HTTP Server\n(port 3000)"]
+        TRANS["StreamableHTTP\nTransport"]
+        SERVER["McpServer"]
+        
+        subgraph Tools["Registered Tools"]
+            T1["get_weather"]
+            T2["list_cities"]
+            T3["get_forecast\n(challenge)"]
+        end
+    end
+
+    subgraph Data["Data Sources"]
+        MOCK["Mock Weather\nDatabase"]
+        REAL["OpenWeatherMap\nAPI (optional)"]
+    end
+
+    subgraph Tunnel["Development Tunnel"]
+        NGROK["ngrok\nhttps://xxx.ngrok.app"]
+    end
+
+    OAI -->|"POST /v1/responses"| NGROK
+    CGT -->|"Tool calls"| NGROK
+    NGROK -->|"Forward to localhost"| HTTP
+    HTTP --> TRANS
+    TRANS --> SERVER
+    SERVER --> Tools
+    T1 --> MOCK
+    T1 -.->|"If API key set"| REAL
+    T2 --> MOCK
+    T3 --> MOCK
+
+    style OAI fill:#10a37f,color:#fff
+    style CGT fill:#10a37f,color:#fff
+    style HTTP fill:#3b82f6,color:#fff
+    style TRANS fill:#3b82f6,color:#fff
+    style SERVER fill:#3b82f6,color:#fff
+    style T1 fill:#8b5cf6,color:#fff
+    style T2 fill:#8b5cf6,color:#fff
+    style T3 fill:#8b5cf6,color:#fff
+    style NGROK fill:#f97316,color:#fff
+    style MOCK fill:#22c55e,color:#fff
+    style REAL fill:#22c55e,color:#fff
