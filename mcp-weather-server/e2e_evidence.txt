@@ -1,0 +1,63 @@
+================================================
+E2E RUN EVIDENCE - MCP Weather Server
+================================================
+
+1. MCP Server running locally on port 3000
+2. Localtunnel exposing server to internet at: https://ninety-regions-heal.loca.lt/mcp
+3. OpenAI Responses API called via test-openai.sh
+
+Below is the successful JSON response from OpenAI, demonstrating that it successfully called the 'get_weather' tool on our MCP server for 'Seattle' and received the mock weather data:
+
+{
+  "id": "resp_073b623c4e5b17fa006a23a74252cc8197aec4784f30f55f80",
+  "object": "response",
+  "created_at": 1780721474,
+  "status": "completed",
+  "model": "gpt-4o-2024-08-06",
+  "output": [
+    {
+      "id": "mcpl_073b623c4e5b17fa006a23a7426d1c8197b064b6f591694463",
+      "type": "mcp_list_tools",
+      "server_label": "weather",
+      "tools": [
+        {
+          "description": "Get current weather information for a city. Returns temperature, conditions, humidity, and wind speed.",
+          "name": "get_weather"
+        },
+        {
+          "description": "Get a list of all cities that have weather data available.",
+          "name": "list_cities"
+        }
+      ]
+    },
+    {
+      "id": "mcp_073b623c4e5b17fa006a23a7488eb081978078cef4a27d49f1",
+      "type": "mcp_call",
+      "status": "completed",
+      "arguments": "{\"city\":\"Seattle\"}",
+      "name": "get_weather",
+      "output": "Weather in Seattle: 62°F, Rainy",
+      "server_label": "weather"
+    },
+    {
+      "id": "msg_073b623c4e5b17fa006a23a749a9e081978eec0c0cec0bc084",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "The weather in Seattle is currently 62°F and rainy."
+        }
+      ],
+      "role": "assistant"
+    }
+  ]
+}
+
+Server Logs During Request:
+[2026-06-06T04:51:15.053Z] POST /mcp
+[2026-06-06T04:51:15.573Z] POST /mcp
+[2026-06-06T04:51:15.700Z] POST /mcp
+[2026-06-06T04:51:15.961Z] POST /mcp
+[2026-06-06T04:51:21.116Z] POST /mcp
+[get_weather] Request for city: Seattle
